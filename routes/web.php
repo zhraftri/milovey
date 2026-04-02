@@ -45,6 +45,8 @@ Route::middleware(['auth', 'role:admin'])->get(
     [DashboardController::class, 'admin']
 )->name('dashboard.admin');
 
+Route::resource('books', App\Http\Controllers\BookController::class)->middleware(['auth', 'role:admin']);
+
 /* ===== SUPER ADMIN ===== */
 Route::middleware(['auth', 'role:super_admin'])->get(
     '/dashboard-super',
