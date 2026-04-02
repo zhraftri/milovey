@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@import "../../vendor/livewire/flux/dist/flux.css";
+
+@source "../views/**/*.blade.php";
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
+@source "../../vendor/livewire/flux-pro/stubs/**/*.blade.php";
+@source "../../vendor/livewire/flux/stubs/**/*.blade.php";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+    --primary: #9a9bc8;
+    --primary-light: #b9bae2;
+    --accent: #f2c1b6;
+    --accent-light: #f8ded8;
+    --text-dark: #3a3a55;
+    --text-light: #8a8aa6;
+    --bg-soft: #f6f6fb;
+    --bg-white: #ffffff;
+    --border: #e3e3f0;
+    --error: #c97c7c;
+    --success: #8fb8a8;
+    --limited-text: #554c3a;
+    --limited-bg: #e2d2b9;
+    --limited-btn: #c5b275;
+    --unavailable-text: #553a3a;
+    --unavailable-bg: #e2b9b9;
+    --unavailable-btn: #c77878;
+}
+
+@theme {
+    --font-sans:
+        "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
+
+    --color-zinc-50: #fafafa;
+    --color-zinc-100: #f5f5f5;
+    --color-zinc-200: #e5e5e5;
+    --color-zinc-300: #d4d4d4;
+    --color-zinc-400: #a3a3a3;
+    --color-zinc-500: #737373;
+    --color-zinc-600: #525252;
+    --color-zinc-700: #404040;
+    --color-zinc-800: #262626;
+    --color-zinc-900: #171717;
+    --color-zinc-950: #0a0a0a;
+
+    --color-accent: #f2c1b6;
+    --color-accent-light: #f8ded8;
+    --color-primary: #9a9bc8;
+    --color-primary-light: #b9bae2;
+    --color-text-dark: #3a3a55;
+    --color-text-light: #8a8aa6;
+    --color-bg-soft: #f6f6fb;
+    --color-bg-white: #ffffff;
+    --color-border-custom: #e3e3f0;
+    --color-error-custom: #c97c7c;
+    --color-success-custom: #8fb8a8;
+
+    --color-accent-content: var(--color-neutral-800);
+    --color-accent-foreground: var(--color-white);
+}
+
+@layer theme {
+    .dark {
+        --color-accent: var(--color-white);
+        --color-accent-content: var(--color-white);
+        --color-accent-foreground: var(--color-neutral-800);
+    }
+}
+
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+}
+
+[data-flux-field]:not(ui-radio, ui-checkbox) {
+    @apply grid gap-2;
+}
+
+[data-flux-label] {
+    @apply !mb-0 !leading-tight;
+}
+
+input:focus[data-flux-control],
+textarea:focus[data-flux-control],
+select:focus[data-flux-control] {
+    @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
+}
+
+/* \[:where(&)\]:size-4 {
+    @apply size-4;
+} */
