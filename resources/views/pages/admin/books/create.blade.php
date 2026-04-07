@@ -1,4 +1,4 @@
-<x-layouts.app>
+<x-layouts.admin>
     <div class="p-6 max-w-4xl mx-auto">
         <div class="mb-8">
             <a href="{{ route('books.index') }}" class="inline-flex items-center gap-2 text-sm font-bold text-text-light hover:text-primary transition-colors mb-4">
@@ -83,4 +83,4 @@
             </div>
         </form>
     </div>
-</x-layouts.app>
+</x-layouts.admin>

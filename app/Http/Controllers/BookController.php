@@ -12,8 +12,7 @@ class BookController extends Controller
      */
     public function index()
     {
-        $books = Book::latest()->paginate(10);
-        return view('pages.admin.books.index', compact('books'));
+        return view('pages.admin.books.index');
     }
 
     /**

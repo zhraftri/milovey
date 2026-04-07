@@ -19,7 +19,7 @@ Route::get('/', function () {
 
 Route::get('/login', function () {
     return view('pages.auth.login');
-});
+})->name('login');
 
 /* ===== Route Homepage ===== */
 Route::middleware('guest')->group(function () {
@@ -36,7 +36,7 @@ Route::middleware('guest')->group(function () {
 /* ===== SISWA ===== */
 Route::middleware(['auth', 'role:siswa'])->get(
     '/dashboard-siswa',
-    [DashboardController::class, 'siswa']
+    \App\Livewire\Siswa\Dashboard::class
 )->name('dashboard.siswa');
 
 /* ===== ADMIN ===== */
@@ -46,6 +46,11 @@ Route::middleware(['auth', 'role:admin'])->get(
 )->name('dashboard.admin');
 
 Route::resource('books', App\Http\Controllers\BookController::class)->middleware(['auth', 'role:admin']);
+Route::get('/admin/borrowings', \App\Livewire\Admin\Borrowing\Index::class)->middleware(['auth', 'role:admin'])->name('admin.borrowings');
+Route::get('/admin/borrowings/create', \App\Livewire\Admin\Borrowing\Create::class)->middleware(['auth', 'role:admin'])->name('admin.borrowings.create');
+
+Route::get('/admin/students', \App\Livewire\Admin\Student\Index::class)->middleware(['auth', 'role:admin'])->name('admin.students');
+Route::get('/admin/students/create', \App\Livewire\Admin\Student\Create::class)->middleware(['auth', 'role:admin'])->name('admin.students.create');
 
 /* ===== SUPER ADMIN ===== */
 Route::middleware(['auth', 'role:super_admin'])->get(
